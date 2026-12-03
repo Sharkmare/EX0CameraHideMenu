@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>EX0CameraHideMenu</AssemblyName>
+    <RootNamespace>EX0CameraHideMenu</RootNamespace>
+    <TargetFramework>net11.0</TargetFramework>
+    <LangVersion>12.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <Deterministic>true</Deterministic>
+    <DebugType Condition="'$(Configuration)'=='Release'">none</DebugType>
+    <ResonitePath Condition="'$(ResonitePath)'==''">C:\Program Files (x86)\Steam\steamapps\common\Resonite\</ResonitePath>
+    <CopyToMods Condition="'$(CopyToMods)'==''">true</CopyToMods>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="ResoniteModLoader" HintPath="$(ResonitePath)Libraries\ResoniteModLoader.dll" Private="false" />
+    <Reference Include="0Harmony" HintPath="$(ResonitePath)rml_libs\0Harmony.dll" Private="false" />
+    <Reference Include="FrooxEngine" HintPath="$(ResonitePath)FrooxEngine.dll" Private="false" />
+    <Reference Include="Elements.Core" HintPath="$(ResonitePath)Elements.Core.dll" Private="false" />
+  </ItemGroup>
+
+  <!-- Build with -p:CopyToMods=false to skip copying into rml_mods; -p:ResonitePath=... for another install. -->
+  <Target Name="CopyToRmlMods" AfterTargets="Build" Condition="'$(CopyToMods)'=='true'">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ResonitePath)rml_mods" ContinueOnError="WarnAndContinue" />
+  </Target>
+</Project>
