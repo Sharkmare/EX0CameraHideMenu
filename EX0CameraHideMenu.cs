@@ -35,7 +35,7 @@ public class EX0CameraHideMenu : ResoniteMod
             config.OnThisConfigurationChanged += _ => ReadSettings();
         }
         ReadSettings();
-        new Harmony("dev.ex0.camerahidemenu").PatchAll();
+        new Harmony("dev.ex0.camerahidemenu").PatchAll(typeof(EX0CameraHideMenu).Assembly);
     }
 
     private static void ReadSettings()
